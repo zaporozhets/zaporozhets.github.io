@@ -1,0 +1,148 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+// minima variables (must come before the import)
+$content-width: 860px;
+$on-laptop: 880px;
+$brand-color: #1f6fd1;
+
+@import "minima";
+
+// ---------------------------------------------------------------------------
+// Content
+// ---------------------------------------------------------------------------
+
+.post-content {
+  img, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+
+  // ![alt](img.jpg)
+  // *caption*   <- italic line directly under an image renders as its caption
+  p > img + em {
+    display: block;
+    margin-top: 5px;
+    text-align: center;
+    color: $grey-color;
+    font-size: $small-font-size;
+  }
+
+  figure {
+    margin: 0 0 0.5 * $spacing-unit;
+    figcaption {
+      text-align: center;
+      color: $grey-color;
+      font-size: $small-font-size;
+      margin-top: 5px;
+    }
+  }
+
+  table { display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+
+  pre.mermaid {
+    background: transparent;
+    border: 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+}
+
+// ---------------------------------------------------------------------------
+// Tags, projects, series navigation
+// ---------------------------------------------------------------------------
+
+.tag-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  li { display: inline-block; margin: 0 4px 4px 0; }
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: $small-font-size;
+  border: 1px solid $grey-color-light;
+  border-radius: 12px;
+  color: $grey-color-dark;
+  &:hover { text-decoration: none; border-color: $brand-color; color: $brand-color; }
+  .tag-count { color: $grey-color; }
+}
+
+.tag-index { margin-bottom: $spacing-unit; }
+
+.project-list {
+  list-style: none;
+  margin-left: 0;
+  h3 { margin-bottom: 0; }
+  li { margin-bottom: $spacing-unit; }
+}
+
+.project-status { font-weight: 600; }
+
+.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-unit;
+  margin: $spacing-unit * 1.5 0 $spacing-unit;
+  padding-top: 0.5 * $spacing-unit;
+  border-top: 1px solid $grey-color-light;
+  font-size: $small-font-size;
+  span { flex: 1; }
+  span:nth-child(2) { text-align: center; }
+  span:last-child { text-align: right; }
+}
+
+// ---------------------------------------------------------------------------
+// Dark mode (follows the OS / browser setting)
+// minima 2.5 bakes colours in at compile time, so the affected rules are
+// restated here with dark values.
+// ---------------------------------------------------------------------------
+
+$dark-bg:        #16181c;
+$dark-bg-alt:    #1e2127;
+$dark-text:      #d8dadf;
+$dark-grey:      #8b919c;
+$dark-border:    #30343c;
+$dark-brand:     #6aa8ff;
+
+@media (prefers-color-scheme: dark) {
+  body { color: $dark-text; background-color: $dark-bg; }
+
+  a { color: $dark-brand; &:visited { color: darken($dark-brand, 12%); } &:hover { color: lighten($dark-brand, 10%); } }
+  .social-media-list a, .site-title, .site-title:visited, .site-nav .page-link { color: $dark-text; }
+
+  blockquote { color: $dark-grey; border-left-color: $dark-border; }
+
+  pre, code { border-color: $dark-border; background-color: $dark-bg-alt; }
+  .highlighter-rouge .highlight { background: $dark-bg-alt; }
+  @import "syntax-dark";
+  .highlight, .highlight .w { background-color: $dark-bg-alt; }
+
+  table {
+    color: $dark-text;
+    border-color: $dark-border;
+    tr:nth-child(even) { background-color: $dark-bg-alt; }
+    th { background-color: darken($dark-bg-alt, 2%); border-color: $dark-border; }
+    td { border-color: $dark-border; }
+  }
+
+  .site-header { border-top-color: $dark-border; border-bottom-color: $dark-border; }
+  .site-nav { background-color: $dark-bg; border-color: $dark-border; .menu-icon > svg path { fill: $dark-text; } }
+  .site-footer { border-top-color: $dark-border; }
+  .footer-heading { color: $dark-text; }
+  .footer-col-wrapper, .post-meta, .svg-icon { color: $dark-grey; }
+  .svg-icon { fill: $dark-grey; }
+
+  .tag { border-color: $dark-border; color: $dark-grey; &:hover { border-color: $dark-brand; color: $dark-brand; } }
+  .series-nav { border-top-color: $dark-border; }
+  .post-content p > img + em,
+  .post-content figure figcaption { color: $dark-grey; }
+}

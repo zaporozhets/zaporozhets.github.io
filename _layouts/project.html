@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- assign project_slug = page.slug -%}
+{%- assign log = site.posts | where: "project", project_slug | reverse -%}
+<article class="post project">
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      {%- if page.status -%}status: <span class="project-status">{{ page.status }}</span>{%- endif -%}
+      {%- if page.repo -%} • <a href="{{ page.repo }}">source</a>{%- endif -%}
+    </p>
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <h2 class="post-list-heading">Build log</h2>
+  {%- if log.size > 0 -%}
+    {%- include post-list.html posts=log excerpts=true -%}
+  {%- else -%}
+    <p class="post-meta">No posts yet.</p>
+  {%- endif -%}
+
+</article>

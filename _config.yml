@@ -1,12 +1,79 @@
 title: Hardware and stuff
-description: ""
+description: DIY electronics, RF and signal-processing projects.
 baseurl: "" # the subpath of your site, e.g. /blog
-domain: io32.dev
 url: "https://io32.dev"
-github_username:  zaporozhets
+github_username: zaporozhets
 
 # Build settings
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # $$...$$ -> \( \) / \[ \], rendered by MathJax (see _includes/mathjax.html)
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# minima 2.5 uses old Sass syntax (@import, / division, lighten()); hide the
+# resulting deprecation noise. Remove once minima 3 is released.
+sass:
+  quiet_deps: true
+  silence_deprecations: [import, slash-div, global-builtin, color-functions]
+
+# Pages shown in the top navigation, in this order
+header_pages:
+  - projects.md
+  - tags.md
+  - about.markdown
+
+minima:
+  date_format: "%b %-d, %Y"
+
+show_excerpts: true
+
+# Post URLs, e.g. /2026/fmcw-if-amplifier/
+permalink: /:year/:title/
+
+# One page per project in _projects/; posts link to it with `project: <file name>`
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      math: true
+      mermaid: true
+  - scope:
+      path: ""
+      type: drafts
+    values:
+      layout: post
+      math: true
+      mermaid: true
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      math: true
+      mermaid: true
+
+exclude:
+  - Dockerfile
+  - compose.yaml
+  - docker-entrypoint.sh
+  - scripts/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .vscode/

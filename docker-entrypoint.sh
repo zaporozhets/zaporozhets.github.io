@@ -6,14 +6,11 @@ if [ ! -f Gemfile ]; then
   echo "Either you didn't mount a volume, or you mounted it incorrectly."
   echo "Be sure you're in your jekyll site root and use something like this to launch"
   echo ""
-  echo "docker run -p 4000:4000 -v \$(pwd):/site bretfisher/jekyll-serve"
+  echo "docker compose up   (from the repo root)"
   echo ""
-  echo "NOTE: To create a new site, you can use the sister image bretfisher/jekyll like:"
-  echo ""
-  echo "docker run -v \$(pwd):/site bretfisher/jekyll new ."
   exit 1
 fi
 
-bundle install --retry 5 --jobs 20
+bundle check >/dev/null 2>&1 || bundle install --retry 5 --jobs 20
 
 exec "$@"

@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- comment -%} minima 2.5's post layout, plus the project link, tags and prev/next links within a project. {%- endcomment -%}
+{%- assign project = site.projects | where_exp: "p", "p.slug == page.project" | first -%}
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        {{ page.date | date: date_format }}
+      </time>
+      {%- if page.author -%}
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+      {%- endif -%}
+      {%- if project -%}
+        • project: <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+      {%- endif -%}
+    </p>
+    {%- include tag-list.html tags=page.tags -%}
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {%- if project -%}
+    {%- assign series = site.posts | where: "project", page.project | reverse -%}
+    {%- for p in series -%}
+      {%- if p.url == page.url -%}
+        {%- assign idx = forloop.index0 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if idx -%}
+      {%- assign prev_idx = idx | minus: 1 -%}
+      {%- assign next_idx = idx | plus: 1 -%}
+      <nav class="series-nav">
+        <span>{% if idx > 0 %}<a href="{{ series[prev_idx].url | relative_url }}">&larr; {{ series[prev_idx].title | escape }}</a>{% endif %}</span>
+        <span><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></span>
+        <span>{% if next_idx < series.size %}<a href="{{ series[next_idx].url | relative_url }}">{{ series[next_idx].title | escape }} &rarr;</a>{% endif %}</span>
+      </nav>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if site.disqus.shortname -%}
+    {%- include disqus_comments.html -%}
+  {%- endif -%}
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>
